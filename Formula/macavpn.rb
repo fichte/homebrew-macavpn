@@ -1,8 +1,8 @@
 class Macavpn < Formula
   desc "Azure P2S VPN with Entra ID passkey sign-in through Tunnelblick"
   homepage "https://github.com/fichte/macavpn"
-  url "https://github.com/fichte/macavpn/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "81e7c86c046a0f1512c320586b2a26498b648253ffeb26f4c727be08cb31ccb6"
+  url "https://github.com/fichte/macavpn/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "f72655a692999ad2a9f360293032ef63ef64809bf1bf4069abe9943c43138e19"
   license "MIT"
   head "https://github.com/fichte/macavpn.git", branch: "main"
 
