@@ -55,7 +55,8 @@ class Macavpn < Formula
 
   test do
     assert_match "usage: macavpn", shell_output("#{bin}/macavpn help")
-    assert_match "OpenVPN #{resource("openvpn").version}", shell_output("#{libexec}/build/bin/openvpn --version")
+    openvpn_version = resource("openvpn").version
+    assert_match "OpenVPN #{openvpn_version}", shell_output("#{libexec}/build/bin/openvpn --version")
     # Runs as root under Tunnelblick: no library from the user-writable prefix.
     linked = shell_output("otool -L #{libexec}/build/bin/openvpn").lines.drop(1).join
     refute_match HOMEBREW_PREFIX.to_s, linked
