@@ -28,7 +28,9 @@ class Macavpn < Formula
       r = resource(name)
       want = pinned[/^#{name.upcase}_VERSION\s*:=\s*(\S+)/, 1]
       odie "resource #{name} is #{r.version}, versions.mk pins #{want}" if r.version.to_s != want
-      cp r.fetch, buildpath/"build/src/#{name}-#{r.version}.tar.gz"
+      # Fetched and checksum-verified before install; fetch here would take a
+      # download lock the build sandbox cannot create.
+      cp r.cached_download, buildpath/"build/src/#{name}-#{r.version}.tar.gz"
     end
     system "make", "build"
 
